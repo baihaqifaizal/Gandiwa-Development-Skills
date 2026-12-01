@@ -1,6 +1,6 @@
 {
   "name": "gandiwa-dev-skills",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Aturan kerja untuk AI: peta dokumen, aturan kode, desain, data, cache, dan stack. Dipasang per project, bukan global.",
   "type": "module",
   "bin": {
@@ -9,6 +9,7 @@
   "files": [
     "bin",
     "Knowledge_MD",
+    "!Knowledge_MD/CUSTOM/White_Label_Design.md",
     "AGENTS.md"
   ],
   "scripts": {

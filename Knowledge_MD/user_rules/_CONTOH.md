@@ -36,7 +36,7 @@ Yang berlaku `design/mui.md`, ditambah catatan di bawah.
 ```md
 # Komentar
 
-Aturan komentar di `Global.md` pasal 12 berlaku, dengan satu pengecualian:
+Aturan bagian "Komentar" di `Global.md` berlaku, dengan satu pengecualian:
 file di `src/legacy/` tidak perlu ditambah komentar baru, karena akan dihapus.
 ```
 

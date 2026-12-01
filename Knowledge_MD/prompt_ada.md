@@ -14,7 +14,7 @@ Jangan ubah kode. Sesi ini cuma membaca dan menulis dokumen.
 4. Isi `Project/README.md`: nama, tujuan, fitur yang **benar-benar ada**, stack yang **benar-benar dipakai**.
 5. Isi `Project/ABOUT.md`: pengguna dan perannya, alur pemakaian, hak akses. Ambil dari kode auth, route, dan navigasi.
 6. Isi `Project/STACK.md`: cara kerja tiap fitur, sebutkan file utamanya.
-7. Tulis baris `Aturan aktif` di `Project/STACK.md`: satu varian `design/`, satu varian `database/`, satu varian `caching/`, lalu satu atau dua dari `stack/`. Tulis path lengkapnya, misal `global_rules/stack/nextjs.md`. Ambil dari bukti di repo, bukan tebakan.
+7. Tulis baris `Aturan aktif` di `Project/STACK.md`: satu varian `design/`, satu varian `database/`, satu varian `caching/`, lalu satu atau dua dari `stack/`. Tulis path lengkapnya, misal `global_rules/stack/nextjs.md`. Domain yang tidak dipakai project ditulis `<domain>: tidak ada`, misal `database: tidak ada`. Ambil dari bukti di repo, bukan tebakan.
 8. Ada aturan khusus project yang tidak tercakup `global_rules/`? Jangan menulisnya sendiri. Catat di `Project/STACK.md` bagian Batasan teknis, lalu usulkan ke user supaya dia yang menulis di `user_rules/`.
 9. Isi `Detail/folder.md`: peta folder tingkat atas, satu baris per folder, tautkan ke file detailnya.
 10. Buat `Detail/detail_<folder>.md` untuk tiap folder besar, formatnya dari `Detail/detail_TEMPLATE.md`. Maksimal 10 berkas, 60 baris per berkas. Pilih yang paling besar dan paling sering disentuh.

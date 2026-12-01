@@ -5,6 +5,7 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   writeFileSync,
 } from 'node:fs'
@@ -40,15 +41,13 @@ const SEKALI = [
 const PENANDA_AGENTS = 'Knowledge_MD/Skill.md'
 const STATE = '.opencode/skills/gandiwa/.state.json'
 
-const AGENTS_LINES = [
-  'Sebelum apa pun di setiap sesi, muat skill `gandiwa`. Kalau skill itu tidak tersedia, baca `Knowledge_MD/Skill.md` sampai habis.',
-  'Jangan membaca kode atau menjawab tugas sebelum salah satu dari keduanya dibaca.',
-  'Kalau `Knowledge_MD/Skill.md` tidak ada, berhenti dan beri tahu user.',
-  'Jangan memanggil skill, MCP, atau tool tambahan kalau user tidak memintanya. Cukup alat standar untuk membaca, mencari, mengedit, dan menjalankan perintah.',
-]
+// Sumber tunggal: AGENTS.md di paket. Baris judul (#) dan baris kosong dibuang.
+const AGENTS_LINES = readFileSync(join(PAKET, 'AGENTS.md'), 'utf8')
+  .split('\n')
+  .filter((baris) => baris.trim() && !baris.startsWith('#'))
 
 const SKILL_MD = `---
-name: Gandiwa
+name: gandiwa
 description: Aturan kerja project ini (kode, desain, data, cache, stack) dan peta dokumen Knowledge_MD. Muat sebelum mengerjakan tugas apa pun di project ini.
 ---
 
@@ -94,9 +93,13 @@ function salinSekali(akar, relatif, laporan) {
 function salinPaksa(akar, relatif, laporan) {
   const sumber = join(SUMBER, relatif.replace('Knowledge_MD/', ''))
   const tujuan = join(akar, relatif)
-  rmSync(tujuan, { recursive: true, force: true })
+  const sementara = tujuan + '.baru'
   mkdirSync(dirname(tujuan), { recursive: true })
-  cpSync(sumber, tujuan, { recursive: true })
+  // Salin ke tempat sementara dulu. Kalau gagal di tengah, aturan lama tetap utuh.
+  rmSync(sementara, { recursive: true, force: true })
+  cpSync(sumber, sementara, { recursive: true })
+  rmSync(tujuan, { recursive: true, force: true })
+  renameSync(sementara, tujuan)
   laporan.ditulis++
 }
 
@@ -160,6 +163,7 @@ function doctor(akar) {
   cek.push(['Knowledge_MD/Skill.md', ada('Knowledge_MD/Skill.md')])
   cek.push(['Skill .opencode/skills/gandiwa/SKILL.md', ada('.opencode/skills/gandiwa/SKILL.md')])
   cek.push(['Folder user_rules', ada('Knowledge_MD/user_rules')])
+  cek.push([`${STATE} ada (commit berkas ini; kalau hilang, init menyalin ulang dokumen awal)`, ada(STATE)])
 
   const versiTerpasang = ada('Knowledge_MD/global_rules/VERSI')
     ? readFileSync(join(akar, 'Knowledge_MD/global_rules/VERSI'), 'utf8').trim()
@@ -190,7 +194,10 @@ Pemakaian:
 
 Yang selalu ditimpa: Knowledge_MD/Skill.md, Knowledge_MD/global_rules/,
 dan .opencode/skills/gandiwa/SKILL.md.
-Yang tidak pernah ditimpa: semua dokumen project dan Knowledge_MD/user_rules/.`)
+Yang tidak pernah ditimpa: semua dokumen project dan Knowledge_MD/user_rules/.
+
+Catatan: commit ${STATE} ke git. Berkas itu penanda init sudah pernah jalan;
+tanpanya, init di clone baru menyalin ulang dokumen awal (prompt.md dan lainnya).`)
 }
 
 const argumen = process.argv.slice(2)

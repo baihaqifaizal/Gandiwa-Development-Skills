@@ -16,7 +16,7 @@ Jangan tulis kode dulu. Sesi ini tugasnya mengisi dokumentasi.
 4. Isi `Project/README.md`: nama, tujuan, daftar fitur, daftar stack.
 5. Isi `Project/ABOUT.md`: pengguna, alur pakai, hak akses.
 6. Isi `Project/STACK.md`: cara kerja tiap fitur dengan stack-nya.
-7. Tulis baris `Aturan aktif` di `Project/STACK.md`: satu varian `design/`, satu varian `database/`, satu varian `caching/`, lalu satu atau dua dari `stack/`. Tulis path lengkapnya, misal `global_rules/stack/nextjs.md`. Pilih yang benar-benar dipakai.
+7. Tulis baris `Aturan aktif` di `Project/STACK.md`: satu varian `design/`, satu varian `database/`, satu varian `caching/`, lalu satu atau dua dari `stack/`. Tulis path lengkapnya, misal `global_rules/stack/nextjs.md`. Domain yang tidak dipakai project ditulis `<domain>: tidak ada`, misal `database: tidak ada`. Pilih yang benar-benar dipakai.
 8. Ada aturan khusus project yang tidak tercakup `global_rules/`? Jangan menulisnya sendiri. Catat di `Project/STACK.md` bagian Batasan teknis, lalu usulkan ke user supaya dia yang menulis di `user_rules/`.
 9. Tambah satu baris di `Log/log.md`: waktu, dokumen yang diisi, verifikasi. Formatnya dari `Log/TEMPLATE.md`.
 10. Lapor singkat pakai format di `Skill.md`, sebutkan aturan aktif yang kamu pilih.

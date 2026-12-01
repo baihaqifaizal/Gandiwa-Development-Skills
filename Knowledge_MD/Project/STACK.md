@@ -4,7 +4,7 @@
 
 **Aturan aktif:** <diisi saat bootstrap>
 
-<Baris di atas berisi daftar aturan yang dipakai, ditulis lengkap dari root project, misal `global_rules/stack/nextjs.md`, `global_rules/database/supabase.md`, `global_rules/design/shadcn.md`. Jangan menyebut berkas yang tidak ada.>
+<Baris di atas berisi daftar aturan yang dipakai, ditulis lengkap dari root project, misal `global_rules/stack/nextjs.md`, `global_rules/database/supabase.md`, `global_rules/design/shadcn.md`. Jangan menyebut berkas yang tidak ada. Domain yang tidak dipakai ditulis `<domain>: tidak ada`, misal `database: tidak ada`.>
 
 ## Ringkasan
 
