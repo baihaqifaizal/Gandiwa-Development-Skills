@@ -1,0 +1,27 @@
+{
+  "name": "gandiwa-dev-skills",
+  "version": "1.1.0",
+  "description": "Aturan kerja untuk AI: peta dokumen, aturan kode, desain, data, cache, dan stack. Dipasang per project, bukan global.",
+  "type": "module",
+  "bin": {
+    "gandiwa": "bin/gandiwa.mjs"
+  },
+  "files": [
+    "bin",
+    "Knowledge_MD",
+    "AGENTS.md"
+  ],
+  "scripts": {
+    "postinstall": "node bin/gandiwa.mjs sync --quiet"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "opencode",
+    "rules"
+  ],
+  "license": "UNLICENSED"
+}
