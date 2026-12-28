@@ -84,7 +84,7 @@ Dokumen ini menjelaskan paket `gandiwa-dev-skills` itu sendiri: apa isinya, untu
 
 Paket ini dipasang **per project** lewat npm, bukan global. Tujuannya satu: setiap sesi AI mulai dari konteks yang sama, membaca sedikit mungkin, dan menghasilkan perubahan yang konsisten dengan aturan project.
 
-- Versi: `1.1.0`
+- Versi: `1.1.1`
 - Runtime: Node.js `>= 18`
 - Format: ESM (`"type": "module"`)
 - Lisensi: `UNLICENSED`
@@ -252,14 +252,15 @@ Knowledge_MD/prompt_ada.md
 
 ### `doctor`
 
-Memeriksa lima hal, lalu satu peringatan tambahan:
+Memeriksa enam hal, lalu satu peringatan tambahan:
 
 ```text
 [ok]  AGENTS.md memuat instruksi
 [ok]  Knowledge_MD/Skill.md
 [ok]  Skill .opencode/skills/gandiwa/SKILL.md
 [ok]  Folder user_rules
-[ok]  global_rules versi 1.1.0
+[ok]  .opencode/skills/gandiwa/.state.json ada (commit berkas ini; kalau hilang, init menyalin ulang dokumen awal)
+[ok]  global_rules versi 1.1.1
 ```
 
 - Kalau versi terpasang berbeda dari versi paket, pesan menyuruh menjalankan `npx gandiwa sync`.

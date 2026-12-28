@@ -107,7 +107,7 @@ AI memilih paket sesuai tugas, supaya hanya membaca yang perlu:
 | **P0 Tanya**   | tidak mengubah berkas                     | `Skill.md`                                           |
 | **P1 Sunting** | 1–2 berkas, tanpa struktur baru           | + `Global.md` + satu `detail_*.md`                   |
 | **P2 Fitur**   | berkas baru, alur baru, atau lebih dari 2 | + `STACK.md` bagian fitur + varian domain            |
-| **P3 Periksa** | audit atau refactor menyeluruh            | `Global.md` + semua indeks `Detail/`                 |
+| **P3 Periksa** | audit atau refactor menyeluruh            | `Global.md` + `*_detail.md` + semua `detail_*.md`                 |
 
 ## Baris `Aturan aktif`
 
@@ -268,7 +268,7 @@ The AI picks a package based on the task, so it only reads what it needs:
 | **P0 Ask**     | does not modify files                      | `Skill.md`                                          |
 | **P1 Edit**    | 1–2 files, no new structure                | + `Global.md` + one `detail_*.md`                   |
 | **P2 Feature** | new files, new flow, or more than 2 files  | + `STACK.md` feature section + domain variant       |
-| **P3 Audit**   | full audit or refactor                     | `Global.md` + all `Detail/` indexes                 |
+| **P3 Audit**   | full audit or refactor                     | `Global.md` + `*_detail.md` + all `detail_*.md`                 |
 
 ## The `Aturan aktif` line
 
