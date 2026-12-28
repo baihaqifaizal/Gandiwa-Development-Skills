@@ -24,5 +24,13 @@
     "opencode",
     "rules"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baihaqifaizal/Gandiwa-Development-Skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/baihaqifaizal/Gandiwa-Development-Skills/issues"
+  },
+  "homepage": "https://github.com/baihaqifaizal/Gandiwa-Development-Skills#readme",
   "license": "UNLICENSED"
 }
